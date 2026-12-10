@@ -1,34 +1,43 @@
 # YoloBlur
 
-Small computer-vision scripts for face matching, person tracking and blurring, and hand detection.
+Small computer-vision demos for face matching, person tracking and blurring, hand detection, and depth visualization.
 
-## Run a script
+## Run a demo
 
-Run from the project root:
+Run commands from the project root so local model and media paths resolve consistently:
 
 ```powershell
 python detect_people.py
-python detect_faces.py
-python hand_tracking.py
 ```
 
-The Python implementations are in these root scripts. `detect_people.py` uses `media/vlog_japan.mp4`, `models/yolo26n.pt`, and `assets/faces/face_1.png` by default. The sample video is kept locally because it exceeds GitHub's 100 MB file limit; after cloning, place it at `media/vlog_japan.mp4`. The local depth script is not included in Git.
+The original script names remain as launchers. The implementations live in the `yolo_blur` package and can also be imported directly:
+
+```python
+from yolo_blur.video import detect_person_yolov8
+```
+
+The person and depth demos use `media/vlog_japan.mp4` by default. Their weights live under `models/`; face reference images live under `assets/faces/`.
 
 ## Project layout
 
 ```text
 assets/
-  faces/                 # face reference images
+  faces/                 # face_1.png and face_2.png reference images
   images/                # sample images
-media/                   # local-only sample video (not tracked)
-models/                  # YOLO weights and OpenVINO model
-datasets/                # local training datasets
-runs/                    # YOLO training outputs
+media/                   # sample video
+models/
+  openvino/yolov8n/       # OpenVINO model bundle
+  *.pt                   # YOLO person and depth weights
+  uniface/               # vendored face-analysis library
 docs/                    # historical change summary and performance notes
-uniface/                 # face detection and recognition library
-detect_people.py         # person tracking, identity decisions, and blur
-detect_faces.py          # face detection and embedding extraction
-hand_tracking.py         # standalone MediaPipe hand example
+yolo_blur/
+  demos/                 # optional hand and depth demos
+  face_recognition.py    # face detection and embedding extraction
+  identity.py            # per-track identity state and vote policy
+  video.py               # person tracking, face checks, blur, and display
+datasets/                 # local YOLO training datasets
+runs/                     # local YOLO training outputs
+changed.txt               # detailed change history
 ```
 
-`hand_tracking.py` is a standalone MediaPipe example. The main person-blurring pipeline does not call it.
+`HandDetector` is intended for repeated frames: use it as a context manager so its MediaPipe graph is reused and closed cleanly. `detect_hands(frame)` remains available for one-off callers.

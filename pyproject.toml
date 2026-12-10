@@ -1,0 +1,51 @@
+[project]
+name = "yoloblur"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DuyAnh628", email = "doduyanh20@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "addict==2.4.0",
+    "e3nn==0.6.0",
+    "einops==0.8.2",
+    "evo==1.37.1",
+    "gradio-imageslider==0.0.20",
+    "ipykernel==7.4.0",
+    "lap==0.5.13",
+    "mediapipe==0.10.21",
+    "moviepy==1.0.3",
+    "omegaconf==2.3.1",
+    "onnxruntime-gpu==1.31.0",
+    "openvino==2026.4.1",
+    "pillow-heif==1.8.0",
+    "plyfile==1.1.5",
+    "pycolmap==4.2.1",
+    "safetensors==0.8.0",
+    "torch==2.5.1+cu121",
+    "torchvision==0.20.1+cu121",
+    "trimesh==5.1.0",
+    "ultralytics==8.4.165",
+    "uniface==4.0.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv]
+override-dependencies = ["numpy==1.26.4"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+
+[project.scripts]
+yoloblur = "yoloblur:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
