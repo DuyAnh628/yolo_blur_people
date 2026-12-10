@@ -9,9 +9,9 @@ AGENT.md
 SKILLS
 changed.txt
 media
-train-depth.py
 assets
 approach_plan.txt
 mvp_plan.md
 mvp_plan.xlsx
 ~$mvp_plan.xlsx
+.gitignore
