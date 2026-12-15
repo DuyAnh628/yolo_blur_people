@@ -37,15 +37,11 @@ url = "https://download.pytorch.org/whl/cu121"
 explicit = true
 
 [tool.uv]
+package = false
+constraint-dependencies = ["scipy<1.16"]
 override-dependencies = ["numpy==1.26.4"]
 
 [tool.uv.sources]
 torch = { index = "pytorch-cu121" }
 torchvision = { index = "pytorch-cu121" }
 
-[project.scripts]
-yoloblur = "yoloblur:main"
-
-[build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
-build-backend = "uv_build"
