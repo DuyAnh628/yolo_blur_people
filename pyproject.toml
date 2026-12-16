@@ -24,6 +24,7 @@ dependencies = [
     "plyfile==1.1.5",
     "pycolmap==4.2.1",
     "safetensors==0.8.0",
+    "sqlalchemy>=2.1.10",
     "torch==2.5.1+cu121",
     "torchvision==0.20.1+cu121",
     "trimesh==5.1.0",
