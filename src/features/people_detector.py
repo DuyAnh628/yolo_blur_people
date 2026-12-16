@@ -188,7 +188,7 @@ def frame_processor(frame, frame_index, reference_embeddings, model=None,
 
 def person_detector(video_path, output_path=None, reference_sources=FACES_DIR,
                     show_preview=False, draw_boxes=False, model=None,
-                    analyzer=None, scorer=None):
+                    analyzer=None, scorer=None, cancel_event=None, on_progress=None):
     identity_cache.clear()
     reference_embeddings = reference_loader(reference_sources, analyzer=analyzer)
 
@@ -208,6 +208,8 @@ def person_detector(video_path, output_path=None, reference_sources=FACES_DIR,
     frame_index = 0
     try:
         while True:
+            if cancel_event is not None and cancel_event.is_set():
+                break
             ret, frame = cap.read()
             if not ret:
                 break
@@ -218,6 +220,8 @@ def person_detector(video_path, output_path=None, reference_sources=FACES_DIR,
 
             if writer is not None:
                 writer.write(frame)
+            if on_progress is not None:
+                on_progress(frame_index)
             if show_preview:
                 cv2.imshow("Person Detection", frame)
                 if cv2.waitKey(1) & 0xFF == ord("q"):

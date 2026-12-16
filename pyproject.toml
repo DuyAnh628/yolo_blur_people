@@ -45,3 +45,11 @@ override-dependencies = ["numpy==1.26.4"]
 torch = { index = "pytorch-cu121" }
 torchvision = { index = "pytorch-cu121" }
 
+[tool.pytest.ini_options]
+testpaths = ["src/unittests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+

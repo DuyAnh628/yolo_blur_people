@@ -1,0 +1,10 @@
+GET /health
+GET /models/info (YOLO + face model config)
+POST /videos (upload video + optional reference faces)
+PUT /videos/{video_id}/faces (update reference face images)
+GET /videos/{video_id}/demo (live MJPEG preview, e.g. ?duration_sec=60)
+POST /videos/{video_id}/process (start full video blur job)
+GET /videos/{video_id}/status (check if video is complete + progress)
+GET /videos/{video_id}/result (download finished blurred video)
+POST /videos/{video_id}/cancel (stop running/queued blur job)
+DELETE /videos/{video_id} (delete video, faces, and result)
