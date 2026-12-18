@@ -42,7 +42,7 @@ def db_session(db_path: Path | str = DB_PATH) -> Iterator[Session]:
 
 
 def init_db(db_path: Path | str = DB_PATH) -> None:
-    import db.jobs  # noqa: F401 - register ORM models before create_all
+    import db.models  # noqa: F401 - register ORM models before create_all
 
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
